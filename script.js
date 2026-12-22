@@ -1,6 +1,6 @@
 // Ice Keed Pro Inker — booking form and mobile navigation
-// Replace this address with the studio's real booking email before publishing.
-const BOOKING_EMAIL = "your-studio-email@example.com";
+const WHATSAPP_NUMBER = "27765323062";
+const STUDIO_NAME = "Ice Keed Rsa";
 
 const menuToggle = document.querySelector(".menu-toggle");
 const nav = document.querySelector(".nav");
@@ -28,9 +28,9 @@ document.getElementById("bookingForm").addEventListener("submit", event => {
   if (!form.reportValidity()) return;
 
   const data = new FormData(form);
-  const subject = encodeURIComponent("Tattoo booking enquiry — " + data.get("name"));
-  const body = encodeURIComponent(
-`Name: ${data.get("name")}
+  const message =
+`Hello ${STUDIO_NAME}, I'd like to book a tattoo session.
+Name: ${data.get("name")}
 Email: ${data.get("email")}
 Tattoo style: ${data.get("style")}
 Body placement: ${data.get("placement") || "Not specified"}
@@ -38,15 +38,8 @@ Body placement: ${data.get("placement") || "Not specified"}
 Tattoo idea:
 ${data.get("idea")}
 
-Sent from the Ice Keed Pro Inker website.`
-  );
+Sent from the Ice Keed Pro Inker website.`;
 
-  if (BOOKING_EMAIL === "your-studio-email@example.com") {
-    document.getElementById("formStatus").textContent =
-      "Demo mode: update BOOKING_EMAIL in script.js with your real studio email to receive enquiries.";
-    return;
-  }
-
-  document.getElementById("formStatus").textContent = "Opening your email app…";
-  window.location.href = `mailto:${BOOKING_EMAIL}?subject=${subject}&body=${body}`;
+  document.getElementById("formStatus").textContent = "Opening WhatsApp to Ice Keed Rsa…";
+  window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 });
